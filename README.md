@@ -7,7 +7,7 @@
 
 **Topics**: `sdlc` `workflow` `automation` `agents` `claude-code` `orchestration` `devops` `testing` `security` `code-review` `architecture` `ai-powered`
 
-**AI-powered end-to-end software development orchestration** — 26 specialized agents collaborate across 6 SDLC phases with real-time monitoring and automated quality gates.
+**AI-powered end-to-end software dev orchestration** — 26 specialized agents collaborate across 6 SDLC phases with real-time monitoring and automated quality gates.
 
 A complete SDLC Workflow in a Plugin: 26 agents across 6 phases, 43 knowledge skills, 14 commands. Covers planning → design → development → testing → deployment → operations, with industry-standard SDLC best practices embedded in every agent.
 
