@@ -9,7 +9,7 @@
 
 **AI-powered end-to-end software dev orchestration** — 26 specialized agents collaborate across 6 SDLC phases with real-time monitoring and automated quality gates.
 
-A complete SDLC Workflow in a Plugin: 26 agents across 6 phases, 43 knowledge skills, 14 commands. Covers planning → design → development → testing → deployment → operations, with industry-standard SDLC best practices embedded in every agent.
+A complete SDLC Workflow in a Plugin: 26 agents across 6 phases, 44 knowledge skills, 15 commands. Covers planning → design → development → testing → deployment → operations, with industry-standard SDLC best practices embedded in every agent.
 
 **Built for**: Claude Code users, development teams, automation engineers, DevOps practitioners
 
@@ -17,6 +17,8 @@ A complete SDLC Workflow in a Plugin: 26 agents across 6 phases, 43 knowledge sk
 - **2-3x Speedup** — Parallel agent execution with automatic dependency management
 - **Industry Standards** — QUANTS framework, INVEST criteria, Testing Pyramid, OWASP security
 - **Zero External APIs** — Runs locally, file-based state, pure Node.js
+
+If it saves you an afternoon, a star helps more people find it.
 
 ### Built on Best Practices
 
@@ -44,28 +46,7 @@ sdlc-ai-workflow install
 
 ---
 
-## ⚠️ Breaking Changes in v1.3.0
-
-### Dashboard Removed
-- **Removed**: `npm run ui` command (web-based dashboard)
-- **Removed**: `npm run init-dashboard` command
-- **What to do**: Monitor progress in Claude Code terminal output instead. View artifacts in `./projects/<feature-name>/` directory.
-- **Migration**: See [MIGRATION.md](./MIGRATION.md) for detailed upgrade instructions.
-
-### Phase 1: Mandatory Grill-Me Interview
-- **What changed**: Phase 1 now REQUIRES an interactive grill-me interview before any agent work starts
-- **What to do**: When you run `/sdlc-plan "feature"`, Product Manager will ask 32 questions across 4 phases (problem, users, constraints, success). Answer honestly and specifically.
-- **Why**: User input (grill-me) is the single source of truth for all Phase 1 artifacts (requirements, architecture, threat model)
-- **Timeline**: Typically 15-45 minutes depending on feature complexity
-- **Cannot skip**: Grill-me is mandatory. Product Manager will not mark grill-complete until all 4 phases are resolved with your confirmation.
-
-### Upstream from v1.2.x?
-1. Update plugin: `sudo npm install -g sdlc-ai-workflow@latest`
-2. Read [MIGRATION.md](./MIGRATION.md) for step-by-step upgrade guide
-3. Remove any scripts/CI using `npm run ui` or `npm run init-dashboard`
-4. Try Phase 1: `/sdlc-plan "your feature"` and answer the grill-me questions
-
----
+> **Before you start:** Phase 1 begins with a mandatory grill-me interview — 32 questions, typically 15–45 minutes, cannot be skipped. See MIGRATION.md for upgrade notes.
 
 ### Option B: Install from Source
 
@@ -169,7 +150,7 @@ Traditional development workflows require manual handoffs between specialists (a
 - SecOps/SOC Analyst (security monitoring, incident response)
 - Data Engineer (data pipelines, ETL/ELT, analytics)
 
-### 9 Commands + Parallel Mode
+### 9 Core Commands + Parallel Mode
 
 | Command | Phase | Purpose |
 |---------|-------|---------|
@@ -184,7 +165,9 @@ Traditional development workflows require manual handoffs between specialists (a
 | `/sdlc-ops` | 6 | SLOs + security monitoring + data pipelines |
 | `/sdlc-review` | Any | Industry-standard PR review with gh pr comments |
 
-### 43 Knowledge Skills
+Six more commands ship in `commands/`: `/sdlc-incident`, `/sdlc-optimize`, `/sdlc-plan-impl`, `/sdlc-release`, `/sdlc-retrospective`, `/sdlc-tech-debt` — see `QUICK_REFERENCE.md` for the full list.
+
+### 44 Knowledge Skills
 
 Skills inject methodology into agents (no tools/model — pure knowledge context). Organized by phase + utilities:
 
@@ -231,6 +214,8 @@ Skills inject methodology into agents (no tools/model — pure knowledge context
 - `skill-teach` — Teach skill/concept over multiple sessions
 - `skill-write-skill` — Create new agent skills
 - `skill-git-safety` — Git destructive operation guards
+
+Full list: the 44 skill directories under `skills/`; the catalogue above covers the phase skills.
 
 ## Quick Start (3 Commands to Remember)
 
@@ -399,7 +384,7 @@ See [INTEGRATIONS.md](./INTEGRATIONS.md) for full details on code-review-graph c
 
 ## Multi-Agent Parallel Collaboration (NEW in v1.0.0)
 
-All 20 agents work **in parallel** with **real-time communication** and **shared context**:
+All 26 agents work **in parallel** with **real-time communication** and **shared context**:
 
 - **Parallel Execution**: Multiple agents work simultaneously on independent tasks
 - **Shared Workspace**: `./projects/<feature-name>/` with `context.json` for shared state
@@ -597,6 +582,29 @@ Test the plugin with sample features:
    - ✓ All 6 phases run sequentially with approval gates
    - ✓ Comprehensive artifacts produced
    - ✓ PR offered with auto-generated summary
+
+## ⚠️ Breaking Changes in v1.3.0
+
+### Dashboard Removed
+- **Removed**: `npm run ui` command (web-based dashboard)
+- **Removed**: `npm run init-dashboard` command
+- **What to do**: Monitor progress in Claude Code terminal output instead. View artifacts in `./projects/<feature-name>/` directory.
+- **Migration**: See [MIGRATION.md](./MIGRATION.md) for detailed upgrade instructions.
+
+### Phase 1: Mandatory Grill-Me Interview
+- **What changed**: Phase 1 now REQUIRES an interactive grill-me interview before any agent work starts
+- **What to do**: When you run `/sdlc-plan "feature"`, Product Manager will ask 32 questions across 4 phases (problem, users, constraints, success). Answer honestly and specifically.
+- **Why**: User input (grill-me) is the single source of truth for all Phase 1 artifacts (requirements, architecture, threat model)
+- **Timeline**: Typically 15-45 minutes depending on feature complexity
+- **Cannot skip**: Grill-me is mandatory. Product Manager will not mark grill-complete until all 4 phases are resolved with your confirmation.
+
+### Upstream from v1.2.x?
+1. Update plugin: `sudo npm install -g sdlc-ai-workflow@latest`
+2. Read [MIGRATION.md](./MIGRATION.md) for step-by-step upgrade guide
+3. Remove any scripts/CI using `npm run ui` or `npm run init-dashboard`
+4. Try Phase 1: `/sdlc-plan "your feature"` and answer the grill-me questions
+
+---
 
 ## License
 
